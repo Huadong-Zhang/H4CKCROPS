@@ -1,0 +1,24 @@
+﻿title: Exfiltrigue_Phase1
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+
+Sir Veil: Welcome to <color=red>Exfiltrigue</color>!
+Sir Veil: Collect information on our target to build a spearphishing email!
+Sir Veil: <i><color=red>Tap on your spear and pull back</color> to aim it. Then release to launch your spear forward!<i>
+
+<<set $timeRemaining to 30>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+
+title: Exfiltrigue_Phase2
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+Sir Veil: Our target fell for the phishing email. You're in their system!
+
+Sir Veil: Evade the data-loss prevention system to discard unimportant files. 
+Sir Veil: <i>Find a decrypted key by <color=red>tapping</color> each key at the bottom.<i>
+Sir Veil: <i>Either <color=red>drag</color> the file to the cloud or to the trash!<i>
+
+<<set $timeRemaining to 45>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+===

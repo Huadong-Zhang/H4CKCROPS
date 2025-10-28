@@ -1,0 +1,71 @@
+﻿title: PacketPanic_Phase1
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+
+Packet: Welcome to <color=red>Packet Panic</color>!
+Packet: Tap on malicious packets to defend the network. 
+
+Packet: Malicious packets are <color=red>red</color>.
+Packet: Antivirus packets are <color=blue>blue</color>.
+
+<<SetBool CharacterDialogDisplayer 0 determined true>>
+Packet: Get ready to defend an attack!
+
+<<set $timeRemaining to 30>>
+<<SetBool CharacterDialogDisplayer 0 determined false>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+
+title: PacketPanic_Phase2
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+Packet: We've isolated a malicious packet.
+
+<<SetBool CharacterDialogDisplayer 0 determined true>>
+Packet: Capture the packet to learn more about this attack and improve our network integrity!
+
+Packet: <color=red>Tap on a connection point</color> to rotate the network pathway and let the antivirus capture it.
+
+<<set $timeRemaining to 25>>
+<<SetBool CharacterDialogDisplayer 0 determined false>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+
+title: PacketPanic_Phase3
+---
+
+<<ShowAllCharacters CharacterDialogDisplayer>>
+<<if $capturedPacket>>
+    Packet: Great! You captured the packet!  
+<<else>>
+    Packet: looks like the malicious packet escaped...
+<<endif>>
+<<SetBool CharacterDialogDisplayer 0 determined true>>
+Packet: Another attack! Tap each malicious packet to defend the network.
+<<set $timeRemaining to 25>>
+<<SetBool CharacterDialogDisplayer 0 determined false>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+
+===
+
+title: GameOver
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+Packet: The network is overloaded. 
+
+<<HideAllCharacters CharacterDialogDisplayer>>
+<<EndGame MinigameManager>>
+
+===
+
+title: Victory
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+<<SetBool CharacterDialogDisplayer 0 excited true>>
+
+Packet: Great! You warded off the attack.
+<<EndGame MinigameManager>>
+<<SetBool CharacterDialogDisplayer 0 excited false>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+
+===

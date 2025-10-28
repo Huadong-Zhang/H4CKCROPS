@@ -1,0 +1,31 @@
+﻿title: PacketPanic_Phase1
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+
+Packet: Welcome to <color=red>Packet Panic</color>! In this minigame, you protect your core by managing different packets.
+
+Packet: <color=blue>Antivirus packets</color> are your friends—they’ll safely reach the core.
+<<SetBool CharacterDialogDisplayer 0 excited true>>
+Packet: I’ll send you one now.
+<<set $timeRemaining to 3000>>
+<<SpawnAntivirusTutorial PacketPanic_Phase1_Tutorial(Clone)>>
+<<SetBool CharacterDialogDisplayer 0 excited false>>
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+
+title: Malicious_Tutorial
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+<<SetBool CharacterDialogDisplayer 0 determined true>>
+Packet: Next up—<color=red>Malicious packets</color>! They’ll try to breach your core.
+<<SetBool CharacterDialogDisplayer 0 determined false>>
+Packet: Tap any red packet to prevent it from arriving.
+<<HideAllCharacters CharacterDialogDisplayer>>
+<<StartRedLoop PacketPanic_Phase1_Tutorial(Clone)>>
+===
+
+title: PacketPanic_Success
+---
+Packet: Well done! You prevented the malicious packet.
+<<EndTutorial MinigameManager>>
+===
