@@ -1501,10 +1501,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Packet
       objectReference: {fileID: 0}
+    - target: {fileID: 1105834894623519836, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1105834894623519837, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1105834894623519837, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 195.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1105834894623519838, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 200726732, guid: cd750df0ae9d05b43b6d21f96f90eb72, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

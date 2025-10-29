@@ -1444,13 +1444,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sir
       objectReference: {fileID: 0}
+    - target: {fileID: 1105834894623519836, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1105834894623519837, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 1105834894623519837, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 20
+      value: 235
       objectReference: {fileID: 0}
     - target: {fileID: 1105834894623519838, guid: 3a09cda32689f4c4b94507f614832094, type: 3}
       propertyPath: m_Sprite
