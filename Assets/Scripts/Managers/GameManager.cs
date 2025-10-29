@@ -111,6 +111,26 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadSceneAsync(sceneToLoad, LoadSceneMode.Additive);
     }
 
+    public void PlayAgain()
+    {
+        if (lastMinigame == null)
+        {
+            Debug.LogWarning("PlayAgain: no last minigame recorded to replay.");
+            return;
+        }
+
+        // Rebuild a single-item queue so downstream logic (EndMinigame/EndTutorial) works as-is.
+        playlist = new Queue<WorkstationData>();
+        playlist.Enqueue(lastMinigame);
+
+        // Always load the main minigame scene, not the tutorial.
+        string sceneToLoad = lastMinigame.minigameScene;
+
+        ClearScenes();
+        SceneManager.sceneLoaded += NewMinigameLoaded;
+        SceneManager.LoadSceneAsync(sceneToLoad, LoadSceneMode.Additive);
+    }
+
     private void NewMinigameLoaded(Scene scene, LoadSceneMode mode)
     {
         SceneManager.SetActiveScene(scene);

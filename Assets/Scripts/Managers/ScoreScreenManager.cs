@@ -21,6 +21,10 @@ public class ScoreScreenManager : LevelManager
     {
         gameManager.PlayNext();
     }
+    public void PlayAgain()
+    {
+        gameManager.PlayAgain();
+    }
 
     public void InitScoreScreen(int score, int starCount, WorkstationData minigame)
     {

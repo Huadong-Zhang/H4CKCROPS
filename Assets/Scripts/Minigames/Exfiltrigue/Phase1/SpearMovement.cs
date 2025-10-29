@@ -37,6 +37,7 @@ public class SpearMovement : InputHandler
     protected override void TouchPressed(InputAction.CallbackContext context)
     {
         if (!minigameManager.GetTimer()) return;
+        if (FindObjectOfType<PausePanel>().pausePanelObject.activeSelf) return;
         Vector3 touchPos = TouchScreenToWorld();
         touchPos.z = 0f;
         directing = Vector3.Distance(touchPos, transform.position) < 2.25;
@@ -46,6 +47,7 @@ public class SpearMovement : InputHandler
     protected override void TouchCancelled(InputAction.CallbackContext context)
     {
         if (!directing) return;
+        if (FindObjectOfType<PausePanel>().pausePanelObject.activeSelf) return;
 
         Time.timeScale = 1f;
         directing = false;
