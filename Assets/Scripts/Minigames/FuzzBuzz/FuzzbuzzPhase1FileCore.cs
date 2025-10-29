@@ -11,6 +11,12 @@ using UnityEngine.UI;
 *
 * ************************************************************************/
 
+public class MultiplierTag : MonoBehaviour
+{
+    public float value; 
+    public GameObject ownerFileBox;  
+}
+
 public class FuzzbuzzPhase1FileCore : MonoBehaviour
 {
     // Sprite and box list information
@@ -28,6 +34,7 @@ public class FuzzbuzzPhase1FileCore : MonoBehaviour
     private bool enableButtonClicking = false;
     private GameObject boxTracker = null;
     private int imageIndex = -1;
+    private Dictionary<GameObject, int> lastIndexByBox = new Dictionary<GameObject, int>();
 
     #region Start/Middle/End General Methods and Helpers
 
@@ -110,21 +117,36 @@ public class FuzzbuzzPhase1FileCore : MonoBehaviour
     /// <param name="fileBox"></param>
     public void UpdateBox(GameObject fileBox)
     {
-        int priorIndex = imageIndex;
-
-        while (imageIndex == priorIndex)
+        if (finalSprites == null || finalSprites.Count == 0)
         {
-            imageIndex = Random.Range(0, finalSprites.Count);
+            Debug.LogWarning("UpdateBox: no sprites available.");
+            return;
         }
 
-        boxTracker = fileBox;
+        int priorIndex = -1;
+        if (lastIndexByBox.TryGetValue(fileBox, out var prior))
+            priorIndex = prior;
 
-        fileBox.transform.GetChild(0).GetComponent<Image>().sprite = finalSprites[imageIndex];
-        fileBox.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = textures[imageIndex].name + endings[Random.Range(0, endings.Count)];
+        int newIndex = (finalSprites.Count == 1) ? 0 : priorIndex;
 
-        RollForMultiplier(fileBox.transform.GetChild(2).gameObject);
+        if (finalSprites.Count > 1)
+        {
+            do { newIndex = Random.Range(0, finalSprites.Count); }
+            while (newIndex == priorIndex);
+        }
+
+        lastIndexByBox[fileBox] = newIndex;
+
+        var img = fileBox.transform.GetChild(0).GetComponent<Image>();
+        var label = fileBox.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+
+        if (img != null) img.sprite = finalSprites[newIndex];
+        if (label != null) label.text = textures[newIndex].name + endings[Random.Range(0, endings.Count)];
+
+        var multObj = fileBox.transform.GetChild(2).gameObject;
+        RollForMultiplier(multObj, fileBox);
     }
-    
+
     /// <summary>
     /// Update image if the image is clicked on with no multiplier 
     /// Then, update the box to a new image.
@@ -145,28 +167,43 @@ public class FuzzbuzzPhase1FileCore : MonoBehaviour
     /// </summary>
     /// <param name="multiplyerObj">Multiplier circle to update</param>
     /// <returns></returns>
-    private bool RollForMultiplier(GameObject multiplyerObj)
+    private bool RollForMultiplier(GameObject multiplierObj, GameObject ownerFileBox)
     {
-        int rollRandom = Random.Range(0, 101);
-        currentMultiply = 0;
+        int rollRandom = Random.Range(0, 101); // 0..100
+        float chosen = 0f;
 
-        // 1.5 multiply
-        if (rollRandom >= 25 && rollRandom <= 50)
+        if (rollRandom >= 25 && rollRandom <= 50) chosen = 1.5f;
+        else if (rollRandom >= 80 && rollRandom <= 100) chosen = 2f;
+
+        var tag = multiplierObj.GetComponent<MultiplierTag>();
+        if (tag == null) tag = multiplierObj.AddComponent<MultiplierTag>();
+        tag.value = chosen;
+        tag.ownerFileBox = ownerFileBox;
+
+        if (chosen > 0f)
         {
-            currentMultiply = 1.5f;
-            StartCoroutine(WaitTime(2, multiplyerObj));
+            StartCoroutine(ShowMultiplierForSeconds(multiplierObj, chosen, 2));
             return true;
         }
-
-        // 2 multiplyer
-        if (rollRandom >= 80 && rollRandom <= 100)
+        else
         {
-            currentMultiply = 2f;
-            StartCoroutine(WaitTime(2, multiplyerObj));
-            return true;
+            multiplierObj.SetActive(false);
+            return false;
         }
+    }
 
-        return false;
+    IEnumerator ShowMultiplierForSeconds(GameObject multiplierObj, float value, int seconds)
+    {
+        if (multiplierObj == null) yield break;
+
+        multiplierObj.SetActive(true);
+        var txt = multiplierObj.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        if (txt != null) txt.text = value.ToString();
+
+        yield return new WaitForSeconds(seconds);
+
+        if (multiplierObj != null && multiplierObj.activeInHierarchy)
+            multiplierObj.SetActive(false);
     }
 
     /// <summary>
@@ -193,13 +230,22 @@ public class FuzzbuzzPhase1FileCore : MonoBehaviour
     /// <summary>
     /// If the multiplier circle is pressed (OnClick), add the multiplier
     /// </summary>
-    public void MultiplyPress()
+     public void MultiplyPress()
     {
-        Debug.Log("Multiplier applied!");
-        helper.UpdateScore(Mathf.RoundToInt(uploadValue * currentMultiply));
-        
-        UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.SetActive(false);
-        UpdateBox(boxTracker);
+        var go = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
+        if (go == null) return;
+
+        var tag = go.GetComponent<MultiplierTag>();
+        if (tag == null || tag.ownerFileBox == null || tag.value <= 0f)
+        {
+            Debug.LogWarning("MultiplyPress: invalid tag or owner.");
+            return;
+        }
+
+        helper.UpdateScore(Mathf.RoundToInt(uploadValue * tag.value));
+
+        go.SetActive(false);
+        UpdateBox(tag.ownerFileBox);
     }
     #endregion
 }
