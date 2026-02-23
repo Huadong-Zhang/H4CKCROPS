@@ -224,6 +224,7 @@ public class MinigameManager : LevelManager
     /// </summary>
     private void ChoosePhaseOption()
     {
+        Debug.Log("Looking for Phase" + phaseNum);
         // List to store the subphases
         List<GameObject> subphaseChoices = new List<GameObject>();
 
@@ -251,6 +252,7 @@ public class MinigameManager : LevelManager
 
         if (subphaseChoices.Count == 0)
         {
+            Debug.Log("Found subphase count: " + subphaseChoices.Count);
             Debug.Log("If this is not the intended outcome, please check the helper prefab list fields and/or prefab names!");
             EndGame();
             chosen = null;
@@ -280,6 +282,7 @@ public class MinigameManager : LevelManager
     /// <param name="increasePhaseNum">Optional parameter, set to true by default but can add false if start of the minigame!</param>
     public void SetPhase(bool increasePhaseNum = true)
     {
+        Debug.Log("SetPhase called. Current phaseNum: " + phaseNum);
         if(FindObjectOfType<PanicTutorialManager>() == null)
         {
             DestroyImmediate(chosen);

@@ -47,6 +47,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tutorials/PacketPanic_T.unity
     guid: f7f822f3744ede943b12706de154c9dc
+  - enabled: 1
+    path: Assets/Scenes/Minigames/GHTestGame.unity
+    guid: 0809c569f0a974b4d8e5467fc92eac67
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 1ce5ee42bc2d1194a8b6b5caf29fd630, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 574a8680e3ddb14438daf87735ba1268, type: 2}

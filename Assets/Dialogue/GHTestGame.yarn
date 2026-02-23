@@ -1,0 +1,37 @@
+﻿title: GHTestGame_Phase1
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+
+ClickBot: Welcome to Click Counter!
+ClickBot: Tap as fast as you can!
+
+<<set $timeRemaining to 3>>
+<<StartTimer>>
+
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+
+title: GHTestGame_Phase2
+---
+<<ShowAllCharacters CharacterDialogDisplayer>>
+
+ClickBot: GO! Tap as fast as you can!
+
+<<set $timeRemaining to 20>>
+<<StartTimer>>
+
+<<HideAllCharacters CharacterDialogDisplayer>>
+===
+title: VictoryNode
+---
+ClickBot: Amazing tapping!
+ClickBot: You win!
+<<EndGame>>
+===
+
+title: GameOverNode
+---
+ClickBot: Not fast enough!
+ClickBot: Try again!
+<<EndGame>>
+===
