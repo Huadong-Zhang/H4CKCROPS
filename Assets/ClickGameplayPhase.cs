@@ -20,21 +20,20 @@ public class ClickGameplayPhase : MonoBehaviour
     }
 
     void Update()
-{
-    if (!resultTriggered && !gameM.GetTimer() && gameM.GetTimeRemaining() <= 0)
     {
-        resultTriggered = true;
-
-        gameM.StopTimer();
-
-        if (gameM.GetScore() >= 200)
+        // Only trigger result once
+        if (!resultTriggered && !gameM.GetTimer() && gameM.GetTimeRemaining() <= 0)
         {
-            gameM.dialogueRunner.StartDialogue("VictoryNode");
-        }
-        else
-        {
-            gameM.dialogueRunner.StartDialogue("GameOverNode");
+            resultTriggered = true;
+
+            // Stop timer manually
+            gameM.StopTimer();
+
+            // Trigger correct dialogue node based on score
+            if (gameM.GetScore() >= 200)
+                gameM.dialogueRunner.StartDialogue("VictoryNode");
+            else
+                gameM.dialogueRunner.StartDialogue("GameOverNode");
         }
     }
-}
 }

@@ -224,6 +224,8 @@ public class MinigameManager : LevelManager
     /// </summary>
     private void ChoosePhaseOption()
     {
+        
+        Debug.Log("Available phases: " + string.Join(", ", phases.ConvertAll(p => p.name)));
         Debug.Log("Looking for Phase" + phaseNum);
         // List to store the subphases
         List<GameObject> subphaseChoices = new List<GameObject>();
@@ -232,6 +234,7 @@ public class MinigameManager : LevelManager
         // and grab the matching subphase numbered ones 
         foreach (GameObject choice in phases)
         {
+            Debug.Log("Inspecting phase: " + choice.name);
             // Split the name of the phase by underscore
             string[] splitName = choice.name.Split('_');
 
@@ -283,6 +286,8 @@ public class MinigameManager : LevelManager
     public void SetPhase(bool increasePhaseNum = true)
     {
         Debug.Log("SetPhase called. Current phaseNum: " + phaseNum);
+        Debug.Log("Chosen phase: " + (chosen != null ? chosen.name : "null"));
+        Debug.Log("Trying to start Yarn node: " + (gameTitle + "_Phase" + phaseNum));
         if(FindObjectOfType<PanicTutorialManager>() == null)
         {
             DestroyImmediate(chosen);

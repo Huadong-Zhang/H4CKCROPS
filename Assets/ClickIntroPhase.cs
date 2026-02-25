@@ -1,4 +1,5 @@
 using UnityEngine;
+using Yarn.Unity;
 
 public class ClickIntroPhase : MonoBehaviour
 {
@@ -6,13 +7,14 @@ public class ClickIntroPhase : MonoBehaviour
 
     void Start()
     {
-        gameM = GameObject.Find("MinigameManager")
-            .GetComponent<MinigameManager>();
+        gameM = FindObjectOfType<MinigameManager>();
     }
 
-    // Called from Yarn when dialogue finishes
+    // Called from Yarn when intro finishes
+    [YarnCommand("StartGameplay")]
     public void StartGameplay()
     {
+        // Start Phase2 gameplay
         gameM.SetPhase();
     }
 }
